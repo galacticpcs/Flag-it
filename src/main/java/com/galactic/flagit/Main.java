@@ -33,7 +33,7 @@ public class Main extends JavaPlugin {
             getLogger().info("PlaceholderAPI hooked!");
         }
 
-        getServer().getScheduler().runTaskAsynchronously(this, UpdateChecker::check);
+        new UpdateChecker(this, "xnErRv6B", "paper").check();
 
         register("report", new ReportCommand());
         register("bugreport", new BugCommand());
