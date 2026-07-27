@@ -1,0 +1,66 @@
+name: FlagIt
+version: 1.0
+main: com.galactic.flagit.Main
+api-version: "1.21"
+depend: [DiscordSRV]
+softdepend: [PlaceholderAPI]
+# Downloaded from Maven Central by the server on first load, so the drivers
+# are not redistributed inside this jar.
+libraries:
+  - org.xerial:sqlite-jdbc:3.46.1.0
+  - com.mysql:mysql-connector-j:8.4.0
+commands:
+  report:
+    description: Report a player
+    usage: /report <player> <reason>
+    permission: flagit.report
+  bugreport:
+    description: Report a bug
+    usage: /bugreport <description>
+    permission: flagit.bugreport
+  flagit:
+    description: FlagIt admin commands
+    usage: /flagit <reload|status|purge>
+    permission: flagit.admin
+    aliases: [reportsystem]
+  reporthistory:
+    description: View a player's report history
+    usage: /reporthistory <player>
+    permission: flagit.history
+  reportlist:
+    description: View recent reports
+    usage: /reportlist [page]
+    permission: flagit.list
+  reportmenu:
+    description: Opens the report menu
+    usage: /reportmenu
+    permission: flagit.menu
+  reportview:
+    description: View details of a specific report
+    usage: /reportview <id>
+    permission: flagit.view
+permissions:
+  flagit.report:
+    description: Allows reporting players
+    default: true
+  flagit.bugreport:
+    description: Allows submitting bug reports
+    default: true
+  flagit.menu:
+    description: Allows opening the report menu
+    default: true
+  flagit.admin:
+    description: Allows admin commands (reload, purge, status)
+    default: op
+  flagit.history:
+    description: Allows viewing report history
+    default: op
+  flagit.list:
+    description: Allows viewing the report list
+    default: op
+  flagit.view:
+    description: Allows viewing report details
+    default: op
+  flagit.staff:
+    description: Receives in-game staff notifications for new reports
+    default: op

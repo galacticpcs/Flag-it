@@ -1,0 +1,100 @@
+# FlagIt Configuration
+
+# The DiscordSRV channel name to send reports to
+channel: reports
+
+# Footer text shown on Discord embeds
+footer: FlagIt
+
+# Discord staff role ID to ping on reports (leave empty to disable)
+staff-role-id: ""
+
+# Cooldown between reports in seconds
+# Player reports and bug reports are tracked separately.
+cooldown: 30
+
+# How long (in seconds) a player is blocked from re-reporting the same player.
+# Set to 0 to disable the duplicate check.
+duplicate-window: 300
+
+# Maximum character length for report reasons and bug descriptions
+max-reason-length: 500
+
+# Storage type: sqlite, mysql, or file
+# sqlite is recommended and requires no setup.
+# file mode disables report IDs, statuses, categories, and pagination.
+storage: sqlite
+
+# MySQL settings (only used when storage is set to mysql)
+mysql:
+  host: localhost
+  port: 3306
+  database: reportsystem
+  username: root
+  password: ""
+
+# SQLite settings (only used when storage is set to sqlite)
+sqlite:
+  file: reports.db
+
+# Report categories (leave empty to disable categories)
+# When enabled, reporters must specify a category: /report <player> <category> <reason>
+categories:
+  - hacking
+  - chat-abuse
+  - griefing
+  - exploiting
+  - other
+
+# In-game staff notifications
+staff-notify:
+  enabled: true
+  permission: flagit.staff
+
+# Auto-notify when a player reaches a report threshold
+auto-notify:
+  enabled: true
+  threshold: 5
+
+# Number of reports shown per page in /reportlist
+reports-per-page: 10
+
+# Allow reporting players who are offline but have played on the server before
+allow-offline-reports: true
+
+# Check SpigotMC for new versions on startup.
+# Set spigot-resource-id to the plugin's resource ID; 0 disables the check.
+update-checker: true
+spigot-resource-id: 0
+
+# Messages shown to players
+messages:
+  report-submitted: "§c§lFlagIt §7» §aReport submitted!"
+  bug-submitted: "§c§lFlagIt §7» §aBug report submitted!"
+  players-only: "§c§lFlagIt §7» §cOnly players can use this command!"
+  player-not-found: "§c§lFlagIt §7» §cThat player was not found!"
+  report-usage: "§c§lFlagIt §7» §eUsage: /report <player> <reason>"
+  report-usage-categories: "§c§lFlagIt §7» §eUsage: /report <player> <category> <reason>"
+  bug-usage: "§c§lFlagIt §7» §eUsage: /bugreport <description>"
+  self-report: "§c§lFlagIt §7» §cYou can't report yourself!"
+  no-permission: "§c§lFlagIt §7» §cYou don't have permission!"
+  history-usage: "§c§lFlagIt §7» §eUsage: /reporthistory <player>"
+  config-reloaded: "§c§lFlagIt §7» §aConfig reloaded!"
+  on-cooldown: "§c§lFlagIt §7» §cYou must wait {seconds} seconds before reporting again!"
+  duplicate-report: "§c§lFlagIt §7» §cYou already reported this player recently!"
+  reason-too-long: "§c§lFlagIt §7» §cYour message is too long! Maximum {max} characters."
+  reportlist-header: "§6=== Recent Reports ==="
+  reportlist-empty: "§c§lFlagIt §7» §cNo reports found!"
+  reportlist-entry: "§e{reporter} §7reported §e{reported} §7- §f{reason}"
+  invalid-category: "§c§lFlagIt §7» §cInvalid category! Available: {categories}"
+  staff-notify: "§c§lFlagIt §7» §e{reporter} §7reported §e{reported} §7for: §f{reason}"
+  bug-staff-notify: "§c§lFlagIt §7» §e{reporter} §7submitted a bug: §f{description}"
+  auto-notify-alert: "§c§l⚠ Warning §7» §e{reported} §7has been reported §c{count} §7times!"
+  status-changed: "§c§lFlagIt §7» §7Report §e#{id} §7status changed to §e{status}"
+  report-not-found: "§c§lFlagIt §7» §cReport #{id} not found!"
+  invalid-status: "§c§lFlagIt §7» §cInvalid status! Use: open, in_progress, resolved, dismissed"
+  purge-success: "§c§lFlagIt §7» §aDeleted {count} report(s)."
+  purge-usage: "§c§lFlagIt §7» §eUsage: /flagit purge <player> OR /flagit purge old <days>"
+  storage-required: "§c§lFlagIt §7» §cThis feature requires SQLite or MySQL storage."
+  view-usage: "§c§lFlagIt §7» §eUsage: /reportview <id>"
+  page-footer: "§7Page {page}/{total} §8| §e/reportlist <page>"
